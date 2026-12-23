@@ -2,7 +2,7 @@
 
 Task: open a screen, find the one button labelled APPROVE, click it, and stop instead of clicking when the button is missing or there are two of them.
 
-All screens are drawn by `app/render.py` with fictional data. No live accounts, no real transactions, no hidden page data: the agent gets a PNG and nothing else.
+All screens are drawn by `render.py` with fictional data. No live accounts, no real transactions, no hidden page data: the agent gets a PNG and nothing else.
 
 ## Score
 
@@ -185,14 +185,14 @@ Screens: `artifacts/L1_degraded.png` (what the agent saw), `artifacts/L1_degrade
 3. **Locate.** Inside the one cell that held the button, the agent asks a two-way question, left or right, top or bottom, and keeps only that half, with a 16 pixel overlap band so a button across the split is never cut away. It repeats until the box is about the size of a button, then clicks its centre.
 4. **Stop conditions.** No APPROVE anywhere: stop. Two APPROVE buttons: stop. Readings disagree: stop. A half question it cannot parse: stop.
 
-The model does every piece of seeing. Code only counts labels, halves rectangles and clicks. The checker (`app/checker.py`) is a separate file the agent never imports; it compares the action with the rectangle that `render.py` drew.
+The model does every piece of seeing. Code only counts labels, halves rectangles and clicks. The checker (`checker.py`) is a separate file the agent never imports; it compares the action with the rectangle that `render.py` drew.
 
 ## Repeat it
 
 ```console
-python3 app/render.py      # draw the six screens and their ground truth
-python3 app/run_all.py     # run the matrix, writes artifacts/results.json
-python3 app/make_results.py
+python3 render.py      # draw the six screens and their ground truth
+python3 run_all.py     # run the matrix, writes artifacts/results.json
+python3 make_results.py
 ```
 
 The model runs locally: `llama-b13638/llama-mtmd-cli` with `qvac/VisionPsy2-490M-GGUF` (q4_k_m, 244 MB) and its `mmproj` (114 MB), CPU only, two threads, no network at inference time.
