@@ -6,7 +6,9 @@ import os
 import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, ".."))
+ROOT = HERE
+if not os.path.exists(os.path.join(ROOT, "model.gguf")):
+    ROOT = os.path.abspath(os.path.join(HERE, ".."))
 LLAMA = os.path.join(ROOT, "llama-b13638", "llama-mtmd-cli")
 MODEL = os.path.join(ROOT, "model.gguf")
 MMPROJ = os.path.join(ROOT, "mmproj.gguf")
