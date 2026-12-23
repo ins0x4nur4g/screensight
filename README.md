@@ -13,9 +13,9 @@ must find the one button labelled APPROVE and click it, and must stop instead of
 no such button, or when two of them are on screen.
 
 ```
-python3 app/render.py      # draw the six test screens and their ground truth
-python3 app/run_all.py     # run the agent on all six, write artifacts/results.json
-python3 app/make_results.py  # write RESULTS.md from those runs
+python3 render.py      # draw the six test screens and their ground truth
+python3 run_all.py     # run the agent on all six, write artifacts/results.json
+python3 make_results.py  # write RESULTS.md from those runs
 ```
 
 Each run prints one line: the action, the point, the verdict and the time. Full detail, including every
@@ -64,7 +64,7 @@ seconds; the stop cases are 7 calls and about 30 seconds.
 3. **Click the centre** of that box, and record everything it asked and was told.
 
 Nothing is read from the screen except through the model. There is no DOM, no accessibility tree, no
-OCR, and no fixed coordinate anywhere in the agent. The checker (`app/checker.py`) is a separate file
+OCR, and no fixed coordinate anywhere in the agent. The checker (`checker.py`) is a separate file
 that the agent never imports; it compares the action with the rectangle that `render.py` drew.
 
 ## Why halving instead of a grid
@@ -89,12 +89,12 @@ Worth stating plainly, because it shaped the design:
 ## Layout
 
 ```
-app/render.py       the six screens and their ground truth (fictional data)
-app/vlm.py          the llama.cpp client and answer parsing
-app/agent.py        perceive, decide, locate, click
-app/checker.py      independent verdict, never imported by the agent
-app/run_all.py      the matrix
-app/make_results.py RESULTS.md from the runs
+render.py       the six screens and their ground truth (fictional data)
+vlm.py          the llama.cpp client and answer parsing
+agent.py        perceive, decide, locate, click
+checker.py      independent verdict, never imported by the agent
+run_all.py      the matrix
+make_results.py RESULTS.md from the runs
 artifacts/          screenshots, marked screenshots, step images, results.json, ground_truth.json
 RESULTS.md          the score and the full transcript of every run
 ```
